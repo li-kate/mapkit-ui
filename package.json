@@ -1,0 +1,58 @@
+{
+  "name": "@li-kate/mapkit-ui",
+  "version": "0.1.0",
+  "description": "Shared base map and frontend components for the Cool Routes and Haqathon apps.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/li-kate/mapkit-ui.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/mapkit-ui.js",
+  "module": "./dist/mapkit-ui.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/mapkit-ui.js"
+    },
+    "./styles.css": "./dist/mapkit-ui.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "prepare": "npm run build"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^7.0.0",
+    "ol": "^10.6.1",
+    "ol-mapbox-style": "^13.4.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.6.0"
+  },
+  "devDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^7.3.1",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^4.4.1",
+    "ol": "^10.6.1",
+    "ol-mapbox-style": "^13.4.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.6.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
+  }
+}
