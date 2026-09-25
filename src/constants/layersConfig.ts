@@ -1,4 +1,9 @@
-export type GeometryType = 'Point' | 'LineString' | 'Polygon';
+export type GeometryType =
+  | 'Point'
+  | 'MultiPoint'
+  | 'LineString'
+  | 'MultiLineString'
+  | 'Polygon';
 
 export interface LayerStyle {
   stroke?: string;
