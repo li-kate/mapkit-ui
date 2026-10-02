@@ -1,0 +1,125 @@
+.sidebar {
+  position: fixed;
+  top: 65px;
+  left: -350px;
+  width: 350px;
+  height: calc(100vh - 65px);
+  background: white;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  transition: left 0.3s ease;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #f8f9fad1;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.sidebar-title {
+  margin: 0;
+  font-weight: 600;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.sidebar-content {
+  padding: 16px;
+  color: #333 !important;
+}
+
+.sidebar-section {
+  margin-bottom: 24px;
+}
+
+.sidebar-divider {
+  margin: 24px 0 !important;
+}
+
+.submit-button {
+  margin-top: 16px;
+}
+
+.sidebar-toggle {
+  background: #f8f9fad1 !important;
+  border: none;
+  font-size: 28px;
+  font-weight: normal;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  transition: opacity 0.2s ease;
+  color: #333333 !important;
+  border-radius: 4px;
+}
+
+.sidebar-toggle:hover {
+  opacity: 0.8;
+}
+
+.sidebar-toggle:active {
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .sidebar-toggle {
+    font-size: 32px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 65px);
+    transition: top 0.3s ease;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    position: fixed;
+  }
+
+  .sidebar.closed {
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+
+  .sidebar.open {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .sidebar-handle {
+    width: 40px;
+    height: 4px;
+    background-color: #ccc;
+    border-radius: 2px;
+    margin: 8px auto;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .sidebar-content {
+    padding: 16px;
+    padding-bottom: calc(80px + 50px);
+    overflow-y: auto;
+    height: calc(100% - 20px);
+  }
+}

@@ -16,10 +16,13 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'MapkitUI',
+      // Multiple entries: the router-agnostic core, plus an opt-in react-router
+      // adapter kept separate so the core never pulls in react-router-dom.
+      entry: {
+        'mapkit-ui': resolve(__dirname, 'src/index.ts'),
+        'react-router': resolve(__dirname, 'src/react-router.ts'),
+      },
       formats: ['es'],
-      fileName: () => 'mapkit-ui.js',
     },
     rollupOptions: {
       // Anything declared as a peer dependency must not be bundled.
@@ -28,12 +31,17 @@ export default defineConfig({
         'react-dom',
         'react/jsx-runtime',
         'react-icons',
+        'react-router-dom',
         '@emotion/react',
         '@emotion/styled',
         /^@mui\//,
         /^ol($|\/)/,
         'ol-mapbox-style',
       ],
+      output: {
+        // Keep stable, predictable file names per entry.
+        entryFileNames: '[name].js',
+      },
     },
   },
 });

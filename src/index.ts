@@ -16,6 +16,29 @@ export { LayerManager } from './components/MapComponent/LayersManager';
 // Map style picker UI.
 export { default as MapDisplaySetting } from './components/MapDisplaySetting/MapDisplaySetting';
 
+// Top navigation bar (left logo / center links / optional right logo).
+export { default as NavBar } from './components/NavBar/NavBar';
+export type { NavBarProps, NavBarLink, NavBarLogo } from './components/NavBar/NavBar';
+
+// Shared slide-out panel shell (header, close "×", drag/snap, responsive).
+export { default as Panel } from './components/Panel/Panel';
+export type { PanelProps } from './components/Panel/Panel';
+
+// Registry-driven panel toggle buttons (desktop rail / mobile bottom bar).
+export { default as PanelToggleButtons } from './components/PanelToggleButtons/PanelToggleButtons';
+export type {
+  PanelToggleButtonsProps,
+  ExtraToggleButton,
+} from './components/PanelToggleButtons/PanelToggleButtons';
+
+// Single-active-panel manager hook (generic over the app's panel-id type).
+export { usePanelManager } from './hooks/usePanelManager';
+export type { UsePanelManagerProps } from './hooks/usePanelManager';
+
+// Panel registry primitives.
+export { getSortedPanels } from './constants/panels';
+export type { PanelConfig } from './constants/panels';
+
 // Map styles / base-layer helpers.
 export {
   DEFAULT_MAP_STYLE,
