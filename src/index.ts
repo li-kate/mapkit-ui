@@ -24,6 +24,12 @@ export type { NavBarProps, NavBarLink, NavBarLogo } from './components/NavBar/Na
 export { default as Panel } from './components/Panel/Panel';
 export type { PanelProps } from './components/Panel/Panel';
 
+// Ready-made Layers and Settings panel bodies (wrapped in Panel).
+export { default as LayersPanel } from './components/LayersPanel/LayersPanel';
+export type { LayersPanelProps } from './components/LayersPanel/LayersPanel';
+export { default as MapSettingsPanel } from './components/MapSettingsPanel/MapSettingsPanel';
+export type { MapSettingsPanelProps } from './components/MapSettingsPanel/MapSettingsPanel';
+
 // Registry-driven panel toggle buttons (desktop rail / mobile bottom bar).
 export { default as PanelToggleButtons } from './components/PanelToggleButtons/PanelToggleButtons';
 export type {
