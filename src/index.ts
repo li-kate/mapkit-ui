@@ -20,6 +20,17 @@ export { default as MapDisplaySetting } from './components/MapDisplaySetting/Map
 export { default as NavBar } from './components/NavBar/NavBar';
 export type { NavBarProps, NavBarLink, NavBarLogo } from './components/NavBar/NavBar';
 
+// Shared About-page sections (team grid + member modal, acknowledgements,
+// contact/privacy info). The app-specific narrative/inspiration sections stay
+// in each app; only these common sections are shared.
+export { default as TeamSection } from './components/AboutSections/TeamSection';
+export type { TeamSectionProps } from './components/AboutSections/TeamSection';
+export { default as AcknowledgementsSection } from './components/AboutSections/AcknowledgementsSection';
+export type { AcknowledgementsSectionProps } from './components/AboutSections/AcknowledgementsSection';
+export { default as InfoSection } from './components/AboutSections/InfoSection';
+export type { InfoSectionProps } from './components/AboutSections/InfoSection';
+export type { TeamMember } from './components/AboutSections/types';
+
 // Shared slide-out panel shell (header, close "×", drag/snap, responsive).
 export { default as Panel } from './components/Panel/Panel';
 export type { PanelProps } from './components/Panel/Panel';
