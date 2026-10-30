@@ -33,16 +33,16 @@ export const thumbnailUrls: Record<MapStyle, string> = {
 export const tileUrls: Partial<Record<MapStyle, string>> = {
   'MapTiler Basic': 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   satellite: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-  'Positron (light)': 'https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png',
 };
 
 // Styles rendered as vector (via ol-mapbox-style) instead of raster XYZ
 const vectorStyleUrls: Partial<Record<MapStyle, string>> = {
   'OSM Bright': 'https://tiles.openfreemap.org/styles/bright',
+  dark: 'https://tiles.openfreemap.org/styles/dark',
+  'Positron (light)': 'https://tiles.openfreemap.org/styles/positron',
 };
 
-const subdomainStyles: MapStyle[] = ['MapTiler Basic', 'dark', 'Positron (light)'];
+const subdomainStyles: MapStyle[] = ['MapTiler Basic'];
 
 /**
  * Returns either a raster TileSource (for TileLayer) or a vector LayerGroup
@@ -53,9 +53,6 @@ export const getMapLayerOrSource = (style: MapStyle): TileSource | LayerGroup =>
   if (vectorUrl) {
     const group = new LayerGroup({ properties: { isBaseMap: true } });
     void olms.apply(group, vectorUrl).then(() => {
-      // `forEachFeatureAtPixel` receives the vector-tile child layers, not
-      // this group. Mark each one so map-click picking can ignore basemap
-      // roads, buildings, and land polygons.
       group.getLayers().forEach((layer) => layer.set('isBaseMap', true));
     });
     return group;
