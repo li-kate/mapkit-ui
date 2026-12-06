@@ -1,4 +1,4 @@
-// Public API for @li-kate/mapkit-ui — the shared base map and frontend
+// Public API for @li-kate/react-mapkit-ui — the shared base map and frontend
 // building blocks used by the Cool Routes and Haqathon apps.
 
 // Base map component (layered-composition friendly via its imperative handle).

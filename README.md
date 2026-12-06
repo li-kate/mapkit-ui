@@ -1,4 +1,4 @@
-# @li-kate/mapkit-ui
+# @li-kate/react-mapkit-ui
 
 Shared base map and frontend components used by the Cool Routes and Haqathon
 apps. Built with OpenLayers, React, and MUI.
@@ -11,7 +11,7 @@ Apps depend on a tagged git release so there is a single canonical source:
 // package.json
 {
   "dependencies": {
-    "@li-kate/mapkit-ui": "git+https://github.com/li-kate/mapkit-ui.git#v0.1.0"
+    "@li-kate/react-mapkit-ui": "git+https://github.com/li-kate/react-mapkit-ui.git#v0.1.0"
   }
 }
 ```
@@ -22,8 +22,8 @@ git-based install is directly consumable.
 Import the components and the accompanying stylesheet:
 
 ```ts
-import { /* components */ } from '@li-kate/mapkit-ui';
-import '@li-kate/mapkit-ui/styles.css';
+import { /* components */ } from '@li-kate/react-mapkit-ui';
+import '@li-kate/react-mapkit-ui/styles.css';
 ```
 
 Peer dependencies (React, OpenLayers, MUI, Emotion, react-icons,

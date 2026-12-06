@@ -19,7 +19,7 @@ export default defineConfig({
       // Multiple entries: the router-agnostic core, plus an opt-in react-router
       // adapter kept separate so the core never pulls in react-router-dom.
       entry: {
-        'mapkit-ui': resolve(__dirname, 'src/index.ts'),
+        'react-mapkit-ui': resolve(__dirname, 'src/index.ts'),
         'react-router': resolve(__dirname, 'src/react-router.ts'),
       },
       formats: ['es'],
